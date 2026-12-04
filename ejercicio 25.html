@@ -1,0 +1,53 @@
+# 1. for con range
+for i in range(1, 101):
+    print(i)
+
+# 2. while
+i = 1
+while i <= 100:
+    print(i)
+    i += 1
+
+# 3. Recursividad
+def contar(n=1):
+    if n > 100:
+        return
+    print(n)
+    contar(n + 1)
+
+contar()
+
+# 4. for sobre una lista
+for i in list(range(1, 101)):
+    print(i)
+
+# 5. List comprehension (solo por el efecto de imprimir)
+[print(i) for i in range(1, 101)]
+
+# 6. map
+list(map(print, range(1, 101)))
+
+# 7. Generador
+def generador():
+    n = 1
+    while n <= 100:
+        yield n
+        n += 1
+
+for i in generador():
+    print(i)
+
+# 8. Iterador manual con next()
+it = iter(range(1, 101))
+while True:
+    try:
+        print(next(it))
+    except StopIteration:
+        break
+
+# 9. Un solo print con join
+print("\n".join(str(i) for i in range(1, 101)))
+
+# 10. enumerate
+for i, _ in enumerate(range(100), start=1):
+    print(i)
