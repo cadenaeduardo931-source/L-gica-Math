@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicios 21-25 | Lógica Math</title>
+  <style>
+    :root {
+      --fondo: #f4f7fb;
+      --panel: #ffffff;
+      --texto: #172033;
+      --muted: #64748b;
+      --primario: #6366f1;
+      --borde: #dde5ef;
+      --codigo: #111827;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at top left, #e0e7ff 0, transparent 28rem),
+        var(--fondo);
+    }
+
+    header {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 24px 24px;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px 64px;
+    }
+
+    .ejercicio {
+      margin: 20px 0;
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      background: var(--panel);
+      overflow: hidden;
+      box-shadow: 0 10px 35px rgba(51, 65, 85, .07);
+    }
+
+    .ejercicio summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 22px 24px;
+      font-weight: 800;
+      font-size: 1.12rem;
+    }
+
+    .ejercicio summary::-webkit-details-marker { display: none; }
+
+    .ejercicio summary::after {
+      content: "+";
+      float: right;
+      color: var(--primario);
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .ejercicio[open] summary::after { content: "−"; }
+
+    .contenido {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, .75fr);
+      gap: 20px;
+      padding: 0 24px 24px;
+    }
+
+    pre {
+      margin: 0;
+      padding: 18px;
+      border-radius: 12px;
+      overflow: auto;
+      color: #dbeafe;
+      background: var(--codigo);
+      line-height: 1.55;
+      font: 14px/1.55 "Cascadia Code", Consolas, monospace;
+    }
+
+    .demo {
+      padding: 18px;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      background: #fbfdff;
+    }
+
+    .demo h3 { margin-top: 0; }
+
+    .controles {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    input {
+      min-width: 90px;
+      padding: 10px;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+    }
+
+    button {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 8px;
+      color: white;
+      background: var(--primario);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    button:hover { background: #4f46e5; }
+
+    .resultado {
+      min-height: 48px;
+      margin: 12px 0 0;
+      padding: 12px;
+      border-radius: 8px;
+      background: #eef2ff;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 760px) {
+      .contenido { grid-template-columns: 1fr; }
+      header { padding-top: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Lógica Math</h1>
+    <p>Colección interactiva de los ejercicios 21 al 25.</p>
+  </header>
+
+  <main>
+    <details class="ejercicio">
+      <summary>Ejercicio 21 · Suma con retraso</summary>
+      <div class="contenido">
+        <pre><code>async function sumarConRetraso(a, b, segundos) {
+  await new Promise(resolve =&gt;
+    setTimeout(resolve, segundos * 1000)
+  );
+  return a + b;
+}
+
+Promise.all([
+  sumarConRetraso(1, 2, 3),
+  sumarConRetraso(10, 20, 2),
+  sumarConRetraso(5, 5, 1)
+]);</code></pre>
+        <div class="demo">
+          <h3>Ejecutar</h3>
+          <div class="controles">
+            <input id="a21" type="number" value="10" aria-label="Primer número">
+            <input id="b21" type="number" value="20" aria-label="Segundo número">
+            <input id="d21" type="number" value="1" min="0" step="0.1" aria-label="Segundos">
+            <button onclick="ejecutar21()">Sumar</button>
+          </div>
+          <div id="r21" class="resultado">Presiona “Sumar” para comenzar.</div>
+        </div>
+      </div>
+    </details>
+
+    <details class="ejercicio">
+      <summary>Ejercicio 22 · Calculadora de operaciones</summary>
+      <div class="contenido">
+        <pre><code>const operadores = {
+  "+": (a, b) =&gt; a + b,
+  "-": (a, b) =&gt; a - b,
+  "*": (a, b) =&gt; a * b,
+  "/": (a, b) =&gt; b === 0
+    ? "Error: división entre cero"
+    : a / b
+};</code></pre>
+        <div class="demo">
+          <h3>Ejecutar</h3>
+          <div class="controles">
+            <input id="n122" type="number" value="12" aria-label="Primer número">
+            <select id="op22" aria-label="Operación" style="padding:10px;border:1px solid var(--borde);border-radius:8px">
+              <option value="+">+</option><option value="-">−</option>
+              <option value="*">×</option><option value="/">÷</option>
+            </select>
+            <input id="n222" type="number" value="3" aria-label="Segundo número">
+            <button onclick="ejecutar22()">Calcular</button>
+          </div>
+          <div id="r22" class="resultado">Resultado: —</div>
+        </div>
+      </div>
+    </details>
+
+    <details class="ejercicio">
+      <summary>Ejercicio 23 · Elementos comunes y no comunes</summary>
+      <div class="contenido">
+        <pre><code>function contiene(lista, elemento) {
+  return lista.includes(elemento);
+}
+
+function conjuntos(a, b, comunes) {
+  return comunes
+    ? a.filter(x =&gt; contiene(b, x) &amp;&amp;
+        !a.slice(0, a.indexOf(x)).includes(x))
+    : [...a.filter(x =&gt; !contiene(b, x)),
+       ...b.filter(x =&gt; !contiene(a, x))];
+}</code></pre>
+        <div class="demo">
+          <h3>Ejecutar</h3>
+          <div class="controles">
+            <input id="a23" value="1,2,3,4" aria-label="Primer conjunto">
+            <input id="b23" value="3,4,5,6" aria-label="Segundo conjunto">
+            <button onclick="ejecutar23()">Comparar</button>
+          </div>
+          <div id="r23" class="resultado">Resultado: —</div>
+        </div>
+      </div>
+    </details>
+
+    <details class="ejercicio">
+      <summary>Ejercicio 24 · MCD y MCM</summary>
+      <div class="contenido">
+        <pre><code>function mcd(a, b) {
+  a = Math.abs(a);
+  b = Math.abs(b);
+  while (b !== 0) [a, b] = [b, a % b];
+  return a;
+}
+
+function mcm(a, b) {
+  if (a === 0 || b === 0) return 0;
+  return Math.abs(a * b) / mcd(a, b);
+}</code></pre>
+        <div class="demo">
+          <h3>Ejecutar</h3>
+          <div class="controles">
+            <input id="a24" type="number" value="12" aria-label="Primer número">
+            <input id="b24" type="number" value="18" aria-label="Segundo número">
+            <button onclick="ejecutar24()">Calcular</button>
+          </div>
+          <div id="r24" class="resultado">Resultado: —</div>
+        </div>
+      </div>
+    </details>
+
+    <details class="ejercicio">
+      <summary>Ejercicio 25 · Diez formas de contar del 1 al 100</summary>
+      <div class="contenido">
+        <pre><code>for (let i = 1; i &lt;= 100; i++) console.log(i);
+
+let i = 1;
+while (i &lt;= 100) { console.log(i); i++; }
+
+[...Array(100).keys()].map(n =&gt; n + 1);
+Array.from({ length: 100 }, (_, i) =&gt; i + 1);
+"...".join("\n");</code></pre>
+        <div class="demo">
+          <h3>Ejecutar</h3>
+          <button onclick="ejecutar25()">Mostrar del 1 al 100</button>
+          <div id="r25" class="resultado">Resultado: —</div>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <script>
+    async function ejecutar21() {
+      const a = Number(document.getElementById("a21").value);
+      const b = Number(document.getElementById("b21").value);
+      const segundos = Math.max(0, Number(document.getElementById("d21").value));
+      const salida = document.getElementById("r21");
+      salida.textContent = "Esperando " + segundos + " segundos...";
+
+      const resultado = await new Promise(resolve => {
+        setTimeout(() => resolve(a + b), segundos * 1000);
+      });
+
+      salida.textContent = a + " + " + b + " = " + resultado;
+    }
+
+    function ejecutar22() {
+      const a = Number(document.getElementById("n122").value);
+      const b = Number(document.getElementById("n222").value);
+      const op = document.getElementById("op22").value;
+      let resultado;
+
+      if (op === "+") resultado = a + b;
+      if (op === "-") resultado = a - b;
+      if (op === "*") resultado = a * b;
+      if (op === "/") resultado = b === 0 ? "Error: división entre cero" : a / b;
+
+      document.getElementById("r22").textContent = "Resultado: " + resultado;
+    }
+
+    function ejecutar23() {
+      const leer = id => document.getElementById(id).value
+        .split(",").map(x => x.trim()).filter(Boolean)
+        .map(x => Number.isNaN(Number(x)) ? x : Number(x));
+      const a = leer("a23");
+      const b = leer("b23");
+      const comunes = [...new Set(a)].filter(x => b.includes(x));
+      const noComunes = [...new Set([...a, ...b])].filter(x =>
+        !comunes.includes(x)
+      );
+
+      document.getElementById("r23").textContent =
+        "Comunes: [" + comunes.join(", ") + "]\n" +
+        "No comunes: [" + noComunes.join(", ") + "]";
+    }
+
+    function mcd(a, b) {
+      a = Math.abs(a);
+      b = Math.abs(b);
+      while (b !== 0) [a, b] = [b, a % b];
+      return a;
+    }
+
+    function ejecutar24() {
+      const a = Number(document.getElementById("a24").value);
+      const b = Number(document.getElementById("b24").value);
+      const divisor = mcd(a, b);
+      const multiplo = a === 0 || b === 0 ? 0 : Math.abs(a * b) / divisor;
+
+      document.getElementById("r24").textContent =
+        "MCD(" + a + ", " + b + ") = " + divisor + "\n" +
+        "MCM(" + a + ", " + b + ") = " + multiplo;
+    }
+
+    function ejecutar25() {
+      const numeros = Array.from({ length: 100 }, (_, i) => i + 1);
+      document.getElementById("r25").textContent = numeros.join(", ");
+    }
+  </script>
+</body>
+</html>
