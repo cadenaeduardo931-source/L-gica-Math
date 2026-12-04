@@ -1,0 +1,22 @@
+import asyncio
+
+
+async def sumar_con_retraso(a: int, b: int, segundos: float) -> int:
+    """Suma dos números y devuelve el resultado tras esperar `segundos`."""
+    await asyncio.sleep(segundos)  # no bloquea el programa principal
+    return a + b
+
+
+async def main():
+    # Se ejecutan varias a la vez: tardará ~3 s en total, no 6
+    resultados = await asyncio.gather(
+        sumar_con_retraso(1, 2, 3),
+        sumar_con_retraso(10, 20, 2),
+        sumar_con_retraso(5, 5, 1),
+    )
+    print(resultados)  # [3, 30, 10]
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+    
