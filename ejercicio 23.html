@@ -1,0 +1,26 @@
+def contiene(lista, elemento):
+    for x in lista:
+        if x == elemento:
+            return True
+    return False
+
+
+def conjuntos(a, b, comunes):
+    resultado = []
+
+    for x in a:
+        if contiene(b, x) == comunes and not contiene(resultado, x):
+            resultado.append(x)
+
+    # Los no comunes también incluyen lo que solo está en b
+    if not comunes:
+        for x in b:
+            if not contiene(a, x) and not contiene(resultado, x):
+                resultado.append(x)
+
+    return resultado
+
+
+if __name__ == "__main__":
+    print(conjuntos([1, 2, 3, 4], [3, 4, 5, 6], True))   # [3, 4]
+    print(conjuntos([1, 2, 3, 4], [3, 4, 5, 6], False))  # [1, 2, 5, 6]
