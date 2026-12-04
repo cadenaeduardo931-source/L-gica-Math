@@ -4,157 +4,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#1237a5">
+  <meta name="description" content="Práctica interactiva de lógica y programación: ejercicios 21 al 25.">
   <title>Ejercicios 21–25 | Lógica Math</title>
   <style>
-    :root {
-      color-scheme: light;
-      --azul-rey: #1237a5;
-      --azul-profundo: #091b50;
-      --celeste: #8be9ff;
-      --amarillo: #ffd166;
-      --tinta: #132044;
-      --muted: #64748b;
-      --borde: #e4eaf5;
-      --panel: #fff;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--tinta);
-      background: linear-gradient(140deg, #0b205e 0%, #1237a5 48%, #1858c7 100%);
-      background-attachment: fixed;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    body::before, body::after {
-      position: fixed;
-      z-index: -1;
-      content: "";
-      width: 360px;
-      height: 360px;
-      border-radius: 50%;
-      background: rgba(139, 233, 255, .12);
-      filter: blur(2px);
-      animation: flotar 12s ease-in-out infinite alternate;
-    }
-    body::before { top: 8%; left: -180px; }
-    body::after { right: -170px; bottom: 3%; animation-delay: -5s; background: rgba(255, 209, 102, .12); }
-
-    @keyframes flotar { to { transform: translate(60px, 35px) scale(1.13); } }
-    @keyframes aparecer { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes brillo { 0%, 100% { box-shadow: 0 0 0 rgba(139,233,255,0); } 50% { box-shadow: 0 0 28px rgba(139,233,255,.25); } }
-
-    .envoltura { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
-    header { padding: 48px 0 30px; color: white; animation: aparecer .7s ease both; }
-    .etiqueta {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 13px; border: 1px solid rgba(255,255,255,.26);
-      border-radius: 999px; background: rgba(255,255,255,.1);
-      color: #e2f8ff; font-size: .82rem; font-weight: 750; letter-spacing: .04em;
-      backdrop-filter: blur(10px);
-    }
-    h1 { margin: 18px 0 8px; font-size: clamp(2.4rem, 7vw, 4.8rem); line-height: 1; letter-spacing: -.055em; }
-    h1 span { color: var(--celeste); }
-    header p { max-width: 650px; margin: 14px 0 22px; color: #d7e5ff; font-size: 1.08rem; line-height: 1.65; }
-    .barra-superior { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .progreso { display: flex; align-items: center; gap: 10px; color: #e1edff; font-size: .9rem; }
-    .puntos { display: flex; gap: 5px; }
-    .punto { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.35); transition: .25s; }
-    .punto.activo { background: var(--amarillo); transform: scale(1.25); }
-    .boton-ligero { color: white; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); }
-
-    main { padding: 8px 0 64px; }
-    .ejercicio {
-      margin: 16px 0; overflow: hidden; border: 1px solid rgba(255,255,255,.75);
-      border-radius: 20px; background: var(--panel);
-      box-shadow: 0 16px 42px rgba(5, 20, 64, .2);
-      animation: aparecer .55s ease both;
-      transition: transform .25s ease, box-shadow .25s ease;
-    }
-    .ejercicio:hover { transform: translateY(-3px); box-shadow: 0 22px 48px rgba(5,20,64,.28); }
-    .ejercicio:nth-child(2) { animation-delay: .06s; }
-    .ejercicio:nth-child(3) { animation-delay: .12s; }
-    .ejercicio:nth-child(4) { animation-delay: .18s; }
-    .ejercicio:nth-child(5) { animation-delay: .24s; }
-    .ejercicio summary { display: flex; align-items: center; gap: 15px; padding: 20px 22px; cursor: pointer; list-style: none; font-weight: 800; font-size: 1.07rem; }
-    .ejercicio summary::-webkit-details-marker { display: none; }
-    .numero { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border-radius: 13px; color: var(--azul-rey); background: #eaf1ff; font-size: .9rem; font-weight: 900; }
-    .titulo-ejercicio { flex: 1; }
-    .flecha { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; color: var(--azul-rey); background: #f0f5ff; transition: transform .25s; }
-    .ejercicio[open] .flecha { transform: rotate(180deg); }
-    .contenido { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr); gap: 18px; padding: 0 22px 22px; animation: aparecer .3s ease both; }
-    pre { min-width: 0; margin: 0; padding: 18px; overflow: auto; border-radius: 14px; color: #d8eaff; background: #0c1733; font: 13px/1.65 "Cascadia Code", Consolas, monospace; }
-    .demo { min-width: 0; padding: 18px; border: 1px solid var(--borde); border-radius: 14px; background: linear-gradient(145deg, #fff, #f5f8ff); }
-    .demo h3 { margin: 0 0 7px; color: var(--azul-profundo); }
-    .demo p { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
-    .controles { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
-    input, select { min-width: 74px; max-width: 100%; padding: 10px 11px; border: 1px solid #d5deed; border-radius: 9px; color: var(--tinta); background: white; font: inherit; outline: none; transition: border-color .2s, box-shadow .2s; }
-    input:focus, select:focus { border-color: #4174e8; box-shadow: 0 0 0 3px rgba(65,116,232,.15); }
-    button { padding: 10px 14px; border: 0; border-radius: 9px; color: white; background: var(--azul-rey); cursor: pointer; font: inherit; font-weight: 750; transition: transform .18s, background .18s, box-shadow .18s; }
-    button:hover { transform: translateY(-1px); background: #1b4dcc; box-shadow: 0 7px 15px rgba(18,55,165,.22); }
-    button:active { transform: scale(.97); }
-    .resultado { min-height: 48px; margin: 12px 0 0; padding: 12px; border-radius: 10px; color: #183064; background: #eaf1ff; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; }
-    .resultado.destello { animation: brillo .6s ease; }
-    .numeros { max-height: 180px; overflow: auto; }
-    footer { padding: 0 0 28px; color: #d7e5ff; text-align: center; font-size: .85rem; }
-
-    @media (max-width: 760px) {
-      .envoltura { width: min(100% - 24px, 600px); }
-      header { padding-top: 32px; }
-      .contenido { grid-template-columns: 1fr; }
-      .ejercicio summary { padding: 16px; }
-      .contenido { padding: 0 14px 14px; }
-      pre { font-size: 12px; }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    :root{color-scheme:light;--azul:#1237a5;--profundo:#091b50;--celeste:#8be9ff;--amarillo:#ffd166;--tinta:#132044;--muted:#64748b;--borde:#e4eaf5}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--tinta);background:linear-gradient(140deg,#091b50,#1237a5 52%,#1858c7);background-attachment:fixed;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+    .decoracion{position:fixed;z-index:0;pointer-events:none;width:360px;height:360px;border-radius:50%;filter:blur(2px);animation:flotar 12s ease-in-out infinite alternate}.decoracion.uno{top:8%;left:-180px;background:#8be9ff1f}.decoracion.dos{right:-170px;bottom:3%;background:#ffd16620;animation-delay:-5s}
+    @keyframes flotar{to{transform:translate(60px,35px) scale(1.13)}}@keyframes aparecer{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@keyframes brillo{50%{box-shadow:0 0 25px #8be9ff55}}
+    .envoltura{position:relative;z-index:1;width:min(1120px,calc(100% - 36px));margin:auto}header{padding:45px 0 28px;color:#fff;animation:aparecer .6s ease both}.etiqueta{display:inline-flex;padding:8px 13px;border:1px solid #ffffff44;border-radius:999px;background:#ffffff18;color:#e2f8ff;font-size:.82rem;font-weight:750;letter-spacing:.04em;backdrop-filter:blur(10px)}h1{margin:18px 0 8px;font-size:clamp(2.4rem,7vw,4.8rem);line-height:1;letter-spacing:-.055em}h1 span{color:var(--celeste)}header p{max-width:660px;margin:14px 0 22px;color:#d7e5ff;font-size:1.08rem;line-height:1.6}.barra{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.progreso{display:flex;align-items:center;gap:10px;color:#e1edff;font-size:.9rem}.puntos{display:flex;gap:5px}.punto{width:9px;height:9px;border-radius:50%;background:#ffffff55;transition:.25s}.punto.activo{background:var(--amarillo);transform:scale(1.25)}
+    main{padding:8px 0 55px}.ejercicio{margin:16px 0;overflow:hidden;border:1px solid #ffffffcc;border-radius:20px;background:#fff;box-shadow:0 16px 42px #05144033;animation:aparecer .5s ease both;transition:transform .22s,box-shadow .22s}.ejercicio:hover{transform:translateY(-3px);box-shadow:0 22px 48px #05144045}.ejercicio summary{display:flex;align-items:center;gap:15px;padding:20px 22px;cursor:pointer;list-style:none;font-size:1.07rem;font-weight:800}.ejercicio summary::-webkit-details-marker{display:none}.numero{display:grid;width:42px;height:42px;flex:0 0 auto;place-items:center;border-radius:13px;color:var(--azul);background:#eaf1ff;font-size:.9rem;font-weight:900}.titulo{flex:1}.flecha{display:grid;width:32px;height:32px;place-items:center;border-radius:50%;color:var(--azul);background:#f0f5ff;transition:transform .25s}.ejercicio[open] .flecha{transform:rotate(180deg)}.contenido{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:18px;padding:0 22px 22px;animation:aparecer .25s ease both}pre{min-width:0;margin:0;padding:18px;overflow:auto;border-radius:14px;color:#d8eaff;background:#0c1733;font:13px/1.65 "Cascadia Code",Consolas,monospace}.demo{min-width:0;padding:18px;border:1px solid var(--borde);border-radius:14px;background:linear-gradient(145deg,#fff,#f5f8ff)}.demo h3{margin:0 0 7px;color:var(--profundo)}.demo p{margin:0 0 12px;color:var(--muted);font-size:.9rem}.controles{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}input,select{min-width:70px;max-width:100%;padding:10px 11px;border:1px solid #d5deed;border-radius:9px;color:var(--tinta);background:#fff;font:inherit;outline:none}input:focus,select:focus{border-color:#4174e8;box-shadow:0 0 0 3px #4174e826}button{padding:10px 14px;border:0;border-radius:9px;color:#fff;background:var(--azul);cursor:pointer;font:inherit;font-weight:750;transition:transform .18s,background .18s,box-shadow .18s}button:hover{transform:translateY(-1px);background:#1b4dcc;box-shadow:0 7px 15px #1237a538}button:active{transform:scale(.97)}button:disabled{opacity:.65;cursor:wait;transform:none}.boton-ligero{color:#fff;background:#ffffff1f;border:1px solid #ffffff55}.boton-ligero:hover{background:#ffffff35}.resultado{min-height:48px;margin:12px 0 0;padding:12px;border-radius:10px;color:#183064;background:#eaf1ff;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem}.resultado.destello{animation:brillo .6s ease}.numeros{max-height:180px;overflow:auto}footer{padding:0 0 28px;color:#d7e5ff;text-align:center;font-size:.85rem}
+    @media(max-width:760px){.envoltura{width:min(calc(100% - 24px),600px)}header{padding-top:30px}.contenido{grid-template-columns:1fr;padding:0 14px 14px}.ejercicio summary{padding:16px;gap:10px}pre{font-size:12px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
+  <div class="decoracion uno" aria-hidden="true"></div><div class="decoracion dos" aria-hidden="true"></div>
   <div class="envoltura">
     <header>
-      <div class="etiqueta">✦ PRÁCTICA INTERACTIVA · LÓGICA MATH</div>
+      <div class="etiqueta">✦ PRÁCTICA INTERACTIVA · LÓGICA MATH · VERSIÓN 2.1</div>
       <h1>Aprende haciendo<span>.</span></h1>
       <p>Explora y prueba los ejercicios 21 al 25. Abre cada tarjeta, cambia los valores y ejecuta los ejemplos.</p>
-      <div class="barra-superior">
-        <div class="progreso"><span class="puntos" id="puntos" aria-hidden="true"></span><span id="avance">0 de 5 ejercicios explorados</span></div>
-        <button class="boton-ligero" type="button" onclick="alternarTodos()" id="botonTodos">Abrir todos</button>
-      </div>
+      <div class="barra"><div class="progreso"><span class="puntos" id="puntos" aria-hidden="true"></span><span id="avance">0 de 5 ejercicios explorados</span></div><button class="boton-ligero" type="button" onclick="alternarTodos()" id="botonTodos">Abrir todos</button></div>
     </header>
-
     <main>
-      <details class="ejercicio">
-        <summary><span class="numero">21</span><span class="titulo-ejercicio">Suma con retraso</span><span class="flecha">⌄</span></summary>
-        <div class="contenido">
-          <pre><code>async function sumarConRetraso(a, b, segundos) {
+      <details class="ejercicio"><summary><span class="numero">21</span><span class="titulo">Suma con retraso</span><span class="flecha">⌄</span></summary><div class="contenido">
+        <pre><code>async function sumarConRetraso(a, b, segundos) {
   await new Promise(resolve =&gt;
     setTimeout(resolve, segundos * 1000)
   );
   return a + b;
 }
 
-Promise.all([
-  sumarConRetraso(1, 2, 3),
-  sumarConRetraso(10, 20, 2),
-  sumarConRetraso(5, 5, 1)
-]);</code></pre>
-          <div class="demo"><h3>Prueba la suma</h3><p>El resultado aparece después del tiempo indicado.</p>
-            <div class="controles">
-              <input id="a21" type="number" value="10" aria-label="Primer número">
-              <input id="b21" type="number" value="20" aria-label="Segundo número">
-              <input id="d21" type="number" value="1" min="0" step="0.1" aria-label="Segundos de espera">
-              <button onclick="ejecutar21()">Sumar</button>
-            </div><div id="r21" class="resultado" aria-live="polite">Elige los valores y presiona Sumar.</div>
-          </div>
-        </div>
-      </details>
-
-      <details class="ejercicio">
-        <summary><span class="numero">22</span><span class="titulo-ejercicio">Calculadora de operaciones</span><span class="flecha">⌄</span></summary>
-        <div class="contenido">
-          <pre><code>const operadores = {
+// Las tareas se pueden ejecutar en paralelo:
+Promise.all([sumarConRetraso(1, 2, 3)]);</code></pre>
+        <div class="demo"><h3>Prueba la suma</h3><p>El resultado aparece después del tiempo indicado (máximo 30 segundos).</p><div class="controles"><input id="a21" type="number" value="10" aria-label="Primer número"><input id="b21" type="number" value="20" aria-label="Segundo número"><input id="d21" type="number" value="1" min="0" max="30" step="0.1" aria-label="Segundos de espera"><button id="btn21" onclick="ejecutar21()">Sumar</button></div><div id="r21" class="resultado" aria-live="polite">Elige los valores y presiona Sumar.</div></div>
+      </div></details>
+      <details class="ejercicio"><summary><span class="numero">22</span><span class="titulo">Calculadora de operaciones</span><span class="flecha">⌄</span></summary><div class="contenido">
+        <pre><code>const operadores = {
   "+": (a, b) =&gt; a + b,
   "-": (a, b) =&gt; a - b,
   "*": (a, b) =&gt; a * b,
@@ -162,108 +48,69 @@ Promise.all([
     ? "Error: división entre cero"
     : a / b
 };</code></pre>
-          <div class="demo"><h3>Calcula una operación</h3><p>Admite suma, resta, multiplicación y división.</p>
-            <div class="controles">
-              <input id="n122" type="number" value="12" aria-label="Primer número">
-              <select id="op22" aria-label="Operación"><option value="+">＋</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select>
-              <input id="n222" type="number" value="3" aria-label="Segundo número">
-              <button onclick="ejecutar22()">Calcular</button>
-            </div><div id="r22" class="resultado" aria-live="polite">Resultado: —</div>
-          </div>
-        </div>
-      </details>
-
-      <details class="ejercicio">
-        <summary><span class="numero">23</span><span class="titulo-ejercicio">Elementos comunes y no comunes</span><span class="flecha">⌄</span></summary>
-        <div class="contenido">
-          <pre><code>function contiene(lista, elemento) {
+        <div class="demo"><h3>Calcula una operación</h3><p>Admite suma, resta, multiplicación y división.</p><div class="controles"><input id="n122" type="number" value="12" aria-label="Primer número"><select id="op22" aria-label="Operación"><option value="+">＋</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select><input id="n222" type="number" value="3" aria-label="Segundo número"><button onclick="ejecutar22()">Calcular</button></div><div id="r22" class="resultado" aria-live="polite">Resultado: —</div></div>
+      </div></details>
+      <details class="ejercicio"><summary><span class="numero">23</span><span class="titulo">Elementos comunes y no comunes</span><span class="flecha">⌄</span></summary><div class="contenido">
+        <pre><code>function contiene(lista, elemento) {
   return lista.includes(elemento);
 }
 
 function conjuntos(a, b, comunes) {
-  return comunes
-    ? [...new Set(a)].filter(x =&gt; b.includes(x))
-    : [...new Set([...a, ...b])]
-        .filter(x =&gt; !(a.includes(x) &amp;&amp; b.includes(x)));
+  if (comunes) return [...new Set(a)]
+    .filter(x =&gt; b.includes(x));
+  return [...new Set([...a, ...b])]
+    .filter(x =&gt; !(a.includes(x) &amp;&amp; b.includes(x)));
 }</code></pre>
-          <div class="demo"><h3>Compara dos conjuntos</h3><p>Escribe valores separados por comas.</p>
-            <div class="controles">
-              <input id="a23" value="1,2,3,4" aria-label="Primer conjunto">
-              <input id="b23" value="3,4,5,6" aria-label="Segundo conjunto">
-              <button onclick="ejecutar23()">Comparar</button>
-            </div><div id="r23" class="resultado" aria-live="polite">Resultado: —</div>
-          </div>
-        </div>
-      </details>
-
-      <details class="ejercicio">
-        <summary><span class="numero">24</span><span class="titulo-ejercicio">Máximo común divisor y mínimo común múltiplo</span><span class="flecha">⌄</span></summary>
-        <div class="contenido">
-          <pre><code>function mcd(a, b) {
-  a = Math.abs(a);
-  b = Math.abs(b);
+        <div class="demo"><h3>Compara dos conjuntos</h3><p>Escribe valores separados por comas.</p><div class="controles"><input id="a23" value="1,2,3,4" aria-label="Primer conjunto"><input id="b23" value="3,4,5,6" aria-label="Segundo conjunto"><button onclick="ejecutar23()">Comparar</button></div><div id="r23" class="resultado" aria-live="polite">Resultado: —</div></div>
+      </div></details>
+      <details class="ejercicio"><summary><span class="numero">24</span><span class="titulo">Máximo común divisor y mínimo común múltiplo</span><span class="flecha">⌄</span></summary><div class="contenido">
+        <pre><code>function mcd(a, b) {
+  a = Math.abs(a); b = Math.abs(b);
   while (b !== 0) [a, b] = [b, a % b];
   return a;
 }
-
 function mcm(a, b) {
   if (a === 0 || b === 0) return 0;
   return Math.abs(a * b) / mcd(a, b);
 }</code></pre>
-          <div class="demo"><h3>Encuentra MCD y MCM</h3><p>Introduce dos números enteros.</p>
-            <div class="controles">
-              <input id="a24" type="number" value="12" step="1" aria-label="Primer número">
-              <input id="b24" type="number" value="18" step="1" aria-label="Segundo número">
-              <button onclick="ejecutar24()">Calcular</button>
-            </div><div id="r24" class="resultado" aria-live="polite">Resultado: —</div>
-          </div>
-        </div>
-      </details>
-
-      <details class="ejercicio">
-        <summary><span class="numero">25</span><span class="titulo-ejercicio">Diez formas de contar del 1 al 100</span><span class="flecha">⌄</span></summary>
-        <div class="contenido">
-          <pre><code>// Ejemplos: for, while, recursividad,
-// listas, map, generador, iterador...
-for (let i = 1; i &lt;= 100; i++) console.log(i);
-
-let i = 1;
-while (i &lt;= 100) { console.log(i); i++; }
-
-Array.from({ length: 100 }, (_, i) =&gt; i + 1);</code></pre>
-          <div class="demo"><h3>Genera la secuencia</h3><p>Desplázate por la lista de números.</p>
-            <button onclick="ejecutar25()">Mostrar del 1 al 100</button>
-            <div id="r25" class="resultado numeros" aria-live="polite">Presiona el botón para generar la secuencia.</div>
-          </div>
-        </div>
-      </details>
+        <div class="demo"><h3>Encuentra MCD y MCM</h3><p>Introduce dos números enteros.</p><div class="controles"><input id="a24" type="number" value="12" step="1" aria-label="Primer número"><input id="b24" type="number" value="18" step="1" aria-label="Segundo número"><button onclick="ejecutar24()">Calcular</button></div><div id="r24" class="resultado" aria-live="polite">Resultado: —</div></div>
+      </div></details>
+      <details class="ejercicio"><summary><span class="numero">25</span><span class="titulo">Diez formas de contar del 1 al 100</span><span class="flecha">⌄</span></summary><div class="contenido">
+        <pre><code>// 1. for       2. while       3. recursividad
+// 4. lista      5. map         6. generador
+// 7. iterador   8. Array.from  9. spread
+// 10. do...while
+const numeros = Array.from({length: 100}, (_, i) =&gt; i + 1);</code></pre>
+        <div class="demo"><h3>Genera la secuencia</h3><p>Elige una de las diez formas y muestra sus números.</p><div class="controles"><select id="metodo25" aria-label="Método para contar"><option value="for">1 · For</option><option value="while">2 · While</option><option value="recursion">3 · Recursividad</option><option value="lista">4 · Lista</option><option value="map">5 · Map</option><option value="generador">6 · Generador</option><option value="iterador">7 · Iterador</option><option value="arrayfrom">8 · Array.from</option><option value="spread">9 · Spread</option><option value="dowhile">10 · Do...while</option></select><button onclick="ejecutar25()">Mostrar secuencia</button></div><div id="r25" class="resultado numeros" aria-live="polite">Presiona el botón para generar la secuencia.</div></div>
+      </div></details>
     </main>
     <footer>Hecho para practicar · Lógica Math</footer>
   </div>
-
   <script>
+    'use strict';
     const tarjetas = [...document.querySelectorAll('.ejercicio')];
+    const explorados = new Set();
     const puntos = document.getElementById('puntos');
-    tarjetas.forEach((tarjeta, i) => {
+    tarjetas.forEach((tarjeta, indice) => {
       const punto = document.createElement('span');
       punto.className = 'punto';
       puntos.appendChild(punto);
-      tarjeta.addEventListener('toggle', actualizarProgreso);
+      tarjeta.addEventListener('toggle', () => {
+        if (tarjeta.open) explorados.add(indice);
+        actualizarProgreso();
+      });
     });
-
     function actualizarProgreso() {
-      const abiertas = tarjetas.filter(t => t.open).length;
-      document.getElementById('avance').textContent = `${abiertas} de 5 ejercicios explorados`;
-      [...puntos.children].forEach((p, i) => p.classList.toggle('activo', tarjetas[i].open));
-      document.getElementById('botonTodos').textContent = abiertas === 5 ? 'Cerrar todos' : 'Abrir todos';
+      document.getElementById('avance').textContent = `${explorados.size} de 5 ejercicios explorados`;
+      [...puntos.children].forEach((punto, indice) => punto.classList.toggle('activo', explorados.has(indice)));
+      document.getElementById('botonTodos').textContent = tarjetas.every(tarjeta => tarjeta.open) ? 'Cerrar todos' : 'Abrir todos';
     }
-
     function alternarTodos() {
-      const abrir = tarjetas.some(t => !t.open);
-      tarjetas.forEach(t => { t.open = abrir; });
+      const abrir = tarjetas.some(tarjeta => !tarjeta.open);
+      tarjetas.forEach(tarjeta => { tarjeta.open = abrir; });
+      if (abrir) tarjetas.forEach((_, indice) => explorados.add(indice));
       actualizarProgreso();
     }
-
     function mostrar(id, texto) {
       const salida = document.getElementById(id);
       salida.textContent = texto;
@@ -271,49 +118,81 @@ Array.from({ length: 100 }, (_, i) =&gt; i + 1);</code></pre>
       void salida.offsetWidth;
       salida.classList.add('destello');
     }
-
+    function leerNumero(id, etiqueta) {
+      const campo = document.getElementById(id);
+      if (campo.value.trim() === '' || !Number.isFinite(Number(campo.value))) {
+        campo.focus();
+        throw new Error(`Escribe un número válido para ${etiqueta}.`);
+      }
+      return Number(campo.value);
+    }
+    let solicitud21 = 0;
     async function ejecutar21() {
-      const a = Number(document.getElementById('a21').value);
-      const b = Number(document.getElementById('b21').value);
-      const segundos = Math.max(0, Number(document.getElementById('d21').value) || 0);
-      mostrar('r21', `Calculando… espera ${segundos} segundo${segundos === 1 ? '' : 's'}.`);
-      await new Promise(resolve => setTimeout(resolve, segundos * 1000));
-      mostrar('r21', `${a} + ${b} = ${a + b}`);
+      const idSolicitud = ++solicitud21;
+      const boton = document.getElementById('btn21');
+      try {
+        const a = leerNumero('a21', 'el primer valor');
+        const b = leerNumero('b21', 'el segundo valor');
+        const segundos = leerNumero('d21', 'el retraso');
+        if (segundos < 0 || segundos > 30) throw new Error('El retraso debe estar entre 0 y 30 segundos.');
+        boton.disabled = true;
+        mostrar('r21', `Calculando… espera ${segundos} segundo${segundos === 1 ? '' : 's'}.`);
+        await new Promise(resolve => setTimeout(resolve, segundos * 1000));
+        if (idSolicitud === solicitud21) mostrar('r21', `${a} + ${b} = ${a + b}`);
+      } catch (error) { mostrar('r21', error.message); }
+      finally { if (idSolicitud === solicitud21) boton.disabled = false; }
     }
-
     function ejecutar22() {
-      const a = Number(document.getElementById('n122').value);
-      const b = Number(document.getElementById('n222').value);
-      const op = document.getElementById('op22').value;
-      const operaciones = { '+': () => a + b, '-': () => a - b, '*': () => a * b, '/': () => b === 0 ? 'Error: división entre cero' : a / b };
-      mostrar('r22', `Resultado: ${operaciones[op]()}`);
+      try {
+        const a = leerNumero('n122', 'el primer valor');
+        const b = leerNumero('n222', 'el segundo valor');
+        const op = document.getElementById('op22').value;
+        const operaciones = {'+': () => a + b, '-': () => a - b, '*': () => a * b, '/': () => b === 0 ? 'Error: división entre cero' : a / b};
+        mostrar('r22', `Resultado: ${operaciones[op]()}`);
+      } catch (error) { mostrar('r22', error.message); }
     }
-
+    function leerConjunto(id) {
+      return document.getElementById(id).value.split(',').map(valor => valor.trim()).filter(Boolean).map(valor => {
+        const numero = Number(valor);
+        return valor !== '' && Number.isFinite(numero) ? numero : valor;
+      });
+    }
     function ejecutar23() {
-      const leer = id => document.getElementById(id).value.split(',').map(x => x.trim()).filter(Boolean).map(x => Number.isNaN(Number(x)) ? x : Number(x));
-      const a = leer('a23');
-      const b = leer('b23');
-      const comunes = [...new Set(a)].filter(x => b.includes(x));
-      const noComunes = [...new Set([...a, ...b])].filter(x => !comunes.includes(x));
+      const a = leerConjunto('a23');
+      const b = leerConjunto('b23');
+      const comunes = [...new Set(a)].filter(valor => b.includes(valor));
+      const noComunes = [...new Set([...a, ...b])].filter(valor => !comunes.includes(valor));
       mostrar('r23', `Comunes: [${comunes.join(', ')}]\nNo comunes: [${noComunes.join(', ')}]`);
     }
-
     function mcd(a, b) {
-      a = Math.abs(Math.trunc(a)); b = Math.abs(Math.trunc(b));
+      a = Math.abs(a); b = Math.abs(b);
       while (b !== 0) [a, b] = [b, a % b];
       return a;
     }
-
     function ejecutar24() {
-      const a = Number(document.getElementById('a24').value);
-      const b = Number(document.getElementById('b24').value);
-      const divisor = mcd(a, b);
-      const multiplo = a === 0 || b === 0 ? 0 : Math.abs(Math.trunc(a) * Math.trunc(b)) / divisor;
-      mostrar('r24', `MCD(${a}, ${b}) = ${divisor}\nMCM(${a}, ${b}) = ${multiplo}`);
+      try {
+        const a = leerNumero('a24', 'el primer valor');
+        const b = leerNumero('b24', 'el segundo valor');
+        if (!Number.isInteger(a) || !Number.isInteger(b)) throw new Error('MCD y MCM requieren números enteros.');
+        const divisor = mcd(a, b);
+        const multiplo = a === 0 || b === 0 ? 0 : Math.abs((a / divisor) * b);
+        mostrar('r24', `MCD(${a}, ${b}) = ${divisor}\nMCM(${a}, ${b}) = ${multiplo}`);
+      } catch (error) { mostrar('r24', error.message); }
     }
-
     function ejecutar25() {
-      mostrar('r25', Array.from({ length: 100 }, (_, i) => i + 1).join(', '));
+      const metodo = document.getElementById('metodo25').value;
+      let numeros = [];
+      if (metodo === 'for') { for (let i = 1; i <= 100; i++) numeros.push(i); }
+      else if (metodo === 'while') { let i = 1; while (i <= 100) numeros.push(i++); }
+      else if (metodo === 'recursion') { const contar = n => { if (n <= 100) { numeros.push(n); contar(n + 1); } }; contar(1); }
+      else if (metodo === 'lista') { numeros = [...Array(100)].map((_, i) => i + 1); }
+      else if (metodo === 'map') { numeros = Array.from({length: 100}, (_, i) => i).map(i => i + 1); }
+      else if (metodo === 'generador') { function* generar() { for (let i = 1; i <= 100; i++) yield i; } numeros = [...generar()]; }
+      else if (metodo === 'iterador') { const iterador = Array.from({length: 100}, (_, i) => i + 1).values(); for (let valor = iterador.next(); !valor.done; valor = iterador.next()) numeros.push(valor.value); }
+      else if (metodo === 'arrayfrom') { numeros = Array.from({length: 100}, (_, i) => i + 1); }
+      else if (metodo === 'spread') { numeros = [...Array(100).keys()].map(i => i + 1); }
+      else if (metodo === 'dowhile') { let i = 1; do { numeros.push(i++); } while (i <= 100); }
+      mostrar('r25', numeros.join(', '));
     }
   </script>
 </body>
