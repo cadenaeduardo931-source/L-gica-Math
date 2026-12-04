@@ -1,0 +1,51 @@
+from pathlib import Path
+
+OPERADORES = {"+", "-", "*", "/"}
+MENSAJE_ERROR = "No se han podido resolver las operaciones."
+
+
+def es_numero(texto: str) -> bool:
+    try:
+        float(texto)
+        return True
+    except ValueError:
+        return False
+
+
+def calcular(ruta: str = "Challenge21.txt") -> str:
+    try:
+        contenido = Path(ruta).read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return MENSAJE_ERROR
+
+    lineas = [l.strip() for l in contenido.splitlines() if l.strip()]
+
+    # Debe alternar número/operador, empezar y terminar con número
+    if not lineas or len(lineas) % 2 == 0:
+        return MENSAJE_ERROR
+
+    for i, linea in enumerate(lineas):
+        if i % 2 == 0 and not es_numero(linea):
+            return MENSAJE_ERROR
+        if i % 2 == 1 and linea not in OPERADORES:
+            return MENSAJE_ERROR
+
+    resultado = float(lineas[0])
+    for i in range(1, len(lineas), 2):
+        operador, numero = lineas[i], float(lineas[i + 1])
+        if operador == "+":
+            resultado += numero
+        elif operador == "-":
+            resultado -= numero
+        elif operador == "*":
+            resultado *= numero
+        elif operador == "/":
+            if numero == 0:
+                return MENSAJE_ERROR
+            resultado /= numero
+
+    return str(int(resultado)) if resultado.is_integer() else str(resultado)
+
+
+if __name__ == "__main__":
+    print(calcular())
